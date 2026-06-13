@@ -4,7 +4,7 @@ Prosta aplikacja webowa do katalogowania książek, inspirowana serwisami typu L
 
 ## Zespół
 - Mykola Haponiuk (nr indeksu: 77550) — backend (model, baza danych, logika, REST/kontrolery, wdrożenie)
-- Ihor Bezzubenko — frontend (widoki Thymeleaf, formularze, style CSS)
+- Ihor Bezzubenko (nr indeksu: 77441) — frontend (widoki Thymeleaf, formularze, style CSS)
 
 ## Technologie
 - Java 17, Spring Boot 3
