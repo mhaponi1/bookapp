@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pl">
+<head th:replace="~{fragments :: head('Szczegóły')}"><title>Szczegóły</title></head>
+<body>
+    <nav th:replace="~{fragments :: navbar}"></nav>
+
+    <main class="container my-4">
+        <a th:href="@{/}" class="btn btn-outline-secondary mb-3">
+            <i class="bi bi-arrow-left"></i> Powrót do katalogu
+        </a>
+
+        <div class="card">
+            <div class="row g-0">
+                <div class="col-md-4">
+                    <img th:if="${book.coverUrl != null and !book.coverUrl.isBlank()}"
+                         th:src="${book.coverUrl}"
+                         class="img-fluid rounded-start"
+                         th:alt="${book.title}">
+                    <div th:if="${book.coverUrl == null or book.coverUrl.isBlank()}"
+                         class="book-cover-placeholder-lg d-flex align-items-center justify-content-center rounded-start">
+                        <i class="bi bi-book display-1 text-muted"></i>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="card-body">
+                        <h1 class="card-title" th:text="${book.title}">Tytuł</h1>
+                        <h5 class="text-muted mb-3" th:text="${book.author}">Autor</h5>
+
+                        <h6>Opis</h6>
+                        <p class="card-text" th:text="${book.description ?: 'Brak opisu.'}">Opis</p>
+
+                        <p class="text-muted small"
+                           th:text="'Dodano: ' + ${#temporals.format(book.createdAt, 'dd.MM.yyyy HH:mm')}">
+                            Data
+                        </p>
+
+                        <div class="mt-3">
+                            <a th:href="@{/books/{id}/edit(id=${book.id})}" class="btn btn-warning">
+                                <i class="bi bi-pencil"></i> Edytuj
+                            </a>
+                            <form th:action="@{/books/{id}/delete(id=${book.id})}" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-danger"
+                                        onclick="return confirm('Czy na pewno chcesz usunąć tę książkę?')">
+                                    <i class="bi bi-trash"></i> Usuń
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <div th:replace="~{fragments :: scripts}"></div>
+</body>
+</html>

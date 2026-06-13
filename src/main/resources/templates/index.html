@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pl">
+<head th:replace="~{fragments :: head('Katalog')}"><title>BookApp</title></head>
+<body>
+    <nav th:replace="~{fragments :: navbar}"></nav>
+
+    <main class="container my-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>Katalog książek</h1>
+        </div>
+
+        <form th:action="@{/}" method="get" class="mb-4">
+            <div class="input-group">
+                <input type="text" name="search" class="form-control"
+                       placeholder="Szukaj książki po tytule..."
+                       th:value="${search}">
+                <button class="btn btn-primary" type="submit">
+                    <i class="bi bi-search"></i> Szukaj
+                </button>
+                <a th:if="${search != null}" th:href="@{/}" class="btn btn-outline-secondary">Wyczyść</a>
+            </div>
+        </form>
+
+        <div th:if="${books.isEmpty()}" class="text-center py-5">
+            <i class="bi bi-journal-x display-1 text-muted"></i>
+            <p class="mt-3 text-muted">Brak książek w katalogu.</p>
+            <a th:href="@{/books/new}" class="btn btn-primary">Dodaj pierwszą książkę</a>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4" th:if="${!books.isEmpty()}">
+            <div class="col" th:each="book : ${books}">
+                <div class="card h-100 book-card">
+                    <img th:if="${book.coverUrl != null and !book.coverUrl.isBlank()}"
+                         th:src="${book.coverUrl}"
+                         class="card-img-top book-cover"
+                         th:alt="${book.title}">
+                    <div th:if="${book.coverUrl == null or book.coverUrl.isBlank()}"
+                         class="card-img-top book-cover-placeholder d-flex align-items-center justify-content-center">
+                        <i class="bi bi-book display-1 text-muted"></i>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title" th:text="${book.title}">Tytuł</h5>
+                        <p class="card-text text-muted" th:text="${book.author}">Autor</p>
+                        <p class="card-text small"
+                           th:text="${book.description != null and book.description.length() > 100
+                               ? book.description.substring(0, 100) + '...'
+                               : book.description}">
+                            Opis
+                        </p>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <a th:href="@{/books/{id}(id=${book.id})}" class="btn btn-sm btn-outline-primary">
+                            Szczegóły
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer th:replace="~{fragments :: footer}"></footer>
+    <div th:replace="~{fragments :: scripts}"></div>
+</body>
+</html>
